@@ -1,0 +1,83 @@
+.input_div {
+    display: flex;
+    /* align-items: center; */
+    align-content: flex-start;
+    margin-bottom: 8px;
+}
+
+.input_div_label {
+    width: 88px;
+    line-height: 32px;
+    margin-right: 12px;
+    text-align: right;
+}
+
+.custom_form_item {
+    margin-inline-end: 0 !important;
+}
+
+
+/* —— 手机断点：两列 + 收紧标签 —— */
+@media (max-width: 768px) {
+
+    /* 每项半行：两列 */
+    .input_div {
+        flex: 0 0 50%;
+        max-width: 50%;
+        box-sizing: border-box;
+        padding-right: 8px;
+        flex-direction: column;
+        /* ✅ 关键：改为竖排，label 在上，输入在下 */
+        align-items: stretch;
+        gap: 4px;
+    }
+
+    .input_div_label {
+        width: 72px;
+        /* 收窄标签 */
+        margin-right: 8px;
+        line-height: 28px;
+        font-size: 12px;
+        text-align: left;
+        /* 手机上左对齐更易读（可选） */
+        white-space: nowrap;
+        /* 防止换行 */
+    }
+
+    /* antd Form.Item 默认会有 margin-bottom，可收紧 */
+    :global(.ant-form-item) {
+        margin-bottom: 8px;
+    }
+}
+
+
+/* 默认不变，手机端改成整行 */
+@media (max-width: 768px) {
+    .input_div--full {
+        flex: 0 0 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding-right: 0;
+        /* 单列就不用右间距了 */
+    }
+}
+
+/* 确保内部容器能拉满 */
+.my_double_input {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    /* ✅ 关键：内部占满 */
+    min-width: 0;
+}
+
+.my_double_input .input_div_select {
+    flex: 1 1 0;
+    /* 两个 Select 平分 */
+    min-width: 0;
+}
+
+.select_swap_icon {
+    flex: 0 0 auto;
+}

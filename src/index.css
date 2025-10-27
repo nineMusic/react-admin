@@ -1,0 +1,10 @@
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  /* 禁止窗口滚动 */
+}

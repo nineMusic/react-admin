@@ -1,0 +1,219 @@
+.my_input {
+    display: flex;
+    width: 150px;
+}
+
+.my_double_input,
+.my_double_date {
+    display: flex;
+    width: 400px;
+    /* 桌面仍为两格视觉 */
+    align-items: center;
+}
+
+.select_swap {
+    column-gap: 4px;
+}
+
+.select_swap_icon {
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 50%;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    background-color: #1677ff;
+    color: #fff;
+    cursor: pointer;
+}
+
+.select_swap_icon .ant-btn-icon {
+    font-size: 16px;
+}
+
+/* 更高优先级覆盖 Ant Design 默认的样式 */
+.ant-btn.ant-btn-circle.select_swap_icon {
+    min-width: 20px !important;
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.input_div_input {
+    width: 100%;
+    height: 32px;
+    color: #606266;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.input_div_select {
+    width: 100%;
+    min-height: 32px !important;
+    color: #606266;
+}
+
+.select_swap_icon:checked {
+    background-color: #4096ff;
+}
+
+/* 让双选择内部两个 Select 平分并可压缩（桌面/移动都适用） */
+.my_double_input {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    /* 关键：允许压缩 */
+}
+
+.my_double_input .input_div_select {
+    flex: 1 1 0;
+    /* ✅ 平分空间 */
+    min-width: 0;
+    /* ✅ 不被内容撑爆 */
+}
+
+.select_swap_icon {
+    flex: 0 0 auto;
+}
+
+/* ---- 你的 antd Select 自定义，保留（建议仅作用于自定义类） ---- */
+
+/* 建议作用域：仅在自定义 Select 上覆盖，避免影响全站 */
+.custom-multi-select .ant-select-selection-overflow {
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+}
+
+.custom-multi-select .ant-select-selection-item {
+    display: flex !important;
+    width: 100% !important;
+    margin: 0 !important;
+    margin-bottom: 4px !important;
+}
+
+.custom-multi-select .ant-select-selection-search {
+    width: 100% !important;
+}
+
+.ant-select-selector .ant-select-selection-search-input {
+    height: auto !important;
+    line-height: 1.5 !important;
+}
+
+.ant-select-selector {
+    min-height: 32px !important;
+    height: auto !important;
+    align-items: flex-start !important;
+}
+
+.custom-multi-select .ant-select-selector {
+    transition: height 0.3s ease-in-out;
+}
+
+.custom-multi-select .ant-select-selection-item {
+    border-radius: 4px;
+    padding: 0 8px;
+}
+
+.custom-multi-select.ant-select-focused .ant-select-selector {
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+.custom-multi-select .ant-select-selection-overflow {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.custom-multi-select .ant-select-selection-overflow::-webkit-scrollbar {
+    width: 6px;
+}
+
+/* ====== 移动端覆盖：放在文件靠后位置，保证覆盖 ====== */
+@media (max-width: 768px) {
+
+    /* 每项两列 */
+    .input_div {
+        flex: 0 0 50%;
+        max-width: 50%;
+        box-sizing: border-box;
+        padding-right: 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+    }
+
+    .input_div_label {
+        width: 100%;
+        margin: 0;
+        text-align: left;
+        line-height: 1.2;
+        font-size: 12px;
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    /* 让表单控件容器与控件本身都拉满 */
+    .custom_form_item {
+        width: 100% !important;
+        /* ✅ 确保 Form.Item 占满列宽 */
+        margin: 0 !important;
+    }
+
+    .custom_form_item .ant-form-item-control,
+    .custom_form_item .ant-form-item-control-input,
+    .custom_form_item .ant-form-item-control-input-content {
+        width: 100%;
+    }
+
+    /* ✅ 关键：覆盖你桌面的固定宽度，手机端一律全宽 */
+    .my_input {
+        width: 100% !important;
+        min-width: 0;
+    }
+
+    .my_double_input,
+    .my_double_date {
+        width: 100% !important;
+        /* 覆盖 400px */
+        min-width: 0;
+        /* 防止被内容撑开 */
+    }
+
+    /* 双格组件整行（给外层加了 .input_div--full 的那种） */
+    .input_div--full {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        padding-right: 0;
+    }
+
+    /* 双选择内部：两个 Select 平分并可压缩，不溢出 */
+    .my_double_input {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    .my_double_input .input_div_select {
+        flex: 1 1 0;
+        min-width: 0;
+        /* 防止 select 内容把容器撑爆 */
+    }
+
+    .select_swap_icon {
+        flex: 0 0 auto;
+    }
+
+    /* Select 外观小一点更贴合移动端（可选） */
+    .input_div_select .ant-select-selector {
+        display: flex;
+        align-items: center;
+        min-height: 32px;
+    }
+
+    /* antd Form.Item 默认底边距收紧 */
+    :global(.ant-form-item) {
+        margin-bottom: 8px;
+    }
+}

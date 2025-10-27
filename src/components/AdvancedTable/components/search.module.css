@@ -1,0 +1,78 @@
+.input_div {
+    display: flex;
+    /* align-items: center; */
+    align-content: flex-start;
+    margin-bottom: 8px;
+}
+
+.input_div_label {
+    width: 88px;
+    line-height: 32px;
+    margin-right: 12px;
+    text-align: right;
+}
+
+.custom_form_item {
+    margin-inline-end: 0 !important;
+}
+
+/* ---------- 手机断点 ---------- */
+@media (max-width: 768px) {
+
+    /* 每项半行：两列 + 竖排（label 上 / 输入 下） */
+    .input_div {
+        flex: 0 0 50%;
+        max-width: 50%;
+        box-sizing: border-box;
+        padding-right: 8px;
+        flex-direction: column;
+        /* ✅ 竖排 */
+        align-items: stretch;
+        gap: 4px;
+    }
+
+    .input_div_label {
+        /* 🔧 原先是 72px + nowrap，这会挤到输入，改为可换行全宽 */
+        width: 100%;
+        margin: 0;
+        text-align: left;
+        line-height: 1.2;
+        font-size: 12px;
+        white-space: normal;
+        /* ✅ 允许长文换行 */
+        word-break: break-word;
+        /* ✅ 中文/长词也不溢出 */
+    }
+
+    .custom_form_item {
+        width: 100%;
+        /* ✅ 输入撑满 */
+        margin: 0 !important;
+    }
+
+    /* antd Form.Item 默认底边距收紧 */
+    :global(.ant-form-item) {
+        margin-bottom: 8px;
+    }
+
+    /* 🔧 让“占两格”的项整行（selectSwap / dateRange 外层加 .input_div--full） */
+    .input_div--full {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding-right: 8px;
+    }
+
+    /* 🔧 覆盖内层容器宽度（你的组件内部原来写死了宽度） */
+    .my_input {
+        width: 100%;
+    }
+
+    /* 单格输入容器：手机下全宽 */
+    .my_double_input,
+    .my_double_date {
+        width: 100%;
+        /* ✅ 手机下别用 400px，改全宽 */
+        min-width: 0;
+        /* 避免被内容撑开 */
+    }
+}
